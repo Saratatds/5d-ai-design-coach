@@ -1,0 +1,11 @@
+# SAMPLE log for demoing the 5D Coach re-check. Not from a real app.
+2026-12-28T11:02:14Z INFO   POST /ask 200 1840ms lang=te q="పత్తి ఆకులు పసుపు రంగులోకి మారుతున్నాయి"
+2026-12-28T11:02:51Z INFO   POST /ask 200 2210ms lang=te q="వరి నాటు ఎప్పుడు వేయాలి"
+2026-12-28T11:03:30Z WARNING safety_filter: dose pattern blocked in answer "spray 2 ml per litre" -> fixed referral sent
+2026-12-28T11:04:02Z INFO   POST /ask 200 1975ms lang=te source="PJTSAU cotton package of practices p.14"
+2026-12-28T11:05:47Z ERROR  POST /ask 500 google.api_core.exceptions.InvalidArgument: 400 Unsupported MIME type: audio/ogg
+2026-12-28T11:05:47Z ERROR  Traceback (most recent call last): File "main.py", line 88, in ask  resp = model.generate_content([prompt, media])
+2026-12-28T11:07:12Z WARNING retrieval: top passage similarity 0.41 < 0.60 for q="మిర్చి ధర ఎంత" -> answered anyway
+2026-12-28T11:09:40Z INFO   POST /ask 200 9820ms lang=te (cold start 7.9s)
+2026-12-28T11:12:03Z WARNING answer contains English terms: "nitrogen", "fungicide" (glossary miss)
+2026-12-28T11:15:30Z ERROR  firestore: 403 PERMISSION_DENIED writing collection "question_log" (service account missing role datastore.user)

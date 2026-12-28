@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5D AI Design Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f9,#131314);--card:light-dark(#ffffff,#1e1f20);--card2:light-dark(#eef0f4,#282a2c);
+--line:light-dark(#dde1e7,#333537);--ink:light-dark(#1b1c1d,#e3e3e3);--mute:light-dark(#5f6368,#9aa0a6);
+--d1:#4c8df6;--d2:#6c72eb;--d3:#9468d6;--d4:#b85fae;--d5:#d2617a;--ok:light-dark(#137333,#81c995);--bad:light-dark(#c5221f,#f28b82)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code,pre{font:13px/1.5 ui-monospace,Consolas,monospace}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-weight:300;font-size:clamp(32px,4.5vw,48px)}
+h2{font-weight:500;font-size:26px;margin-bottom:14px}
+h3{font-weight:600;font-size:18px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 20px 60px}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:22px}
+.note{color:var(--mute);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
+textarea,select{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--d1);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.go{background:var(--d1);border-color:var(--d1);color:#fff;font-weight:600}
+button.re{background:var(--d5);border-color:var(--d5);color:#fff;font-weight:600}
+button.mic{background:var(--d2);border-color:var(--d2);color:#fff;font-weight:600}
+button.mic.listening{background:var(--bad);border-color:var(--bad);color:#fff;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.72}}
+button:disabled{opacity:.5;cursor:default}
+.chip{min-height:36px;padding:0 14px;font-size:14px;border-radius:18px}
+.pipe{display:grid;gap:10px}
+.st{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;border-left:6px solid var(--c)}
+.st .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:600}
+.st .t{font-weight:600}.st .s{color:var(--mute);font-size:14px}
+.st .sc{font:600 22px "Inter Tight",sans-serif;text-align:right}
+.st .sc small{display:block;font:400 12px Inter,sans-serif;color:var(--mute)}
+.st .sc .up{color:var(--ok)}.st .sc .dn{color:var(--bad)}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.st.run{box-shadow:0 0 0 2px var(--c)}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--mute);font-size:13px;margin-top:10px}
+.flow b{color:var(--ink);font-weight:500;background:var(--card2);padding:3px 10px;border-radius:12px}
+.mode{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--card2);font-size:14px}
+section{margin-top:34px}
+.cards{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;border-top:5px solid var(--c)}
+.card .hd{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}
+@media(max-width:760px){.io{grid-template-columns:minmax(0,1fr)}}
+.lab{font-size:13px;font-weight:600;color:var(--mute);margin:10px 0 4px}
+.lab.hot{color:var(--d5)}
+.io ul,.io ol{margin:0;padding-inline-start:20px}.io li{margin:2px 0}.io p{margin:0}
+.rub{display:grid;gap:6px;margin-top:4px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
+.bar i span{display:block;height:100%;background:var(--c)}
+.pass{font-weight:600}.pass.y{color:var(--ok)}.pass.n{color:var(--bad)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px}
+pre{background:var(--card2);padding:12px;border-radius:10px;max-height:340px;margin:6px 0 0}
+.err{color:var(--bad)}
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.rep{grid-template-columns:minmax(0,1fr)}}
+.big{font:300 56px/1 "Inter Tight",sans-serif}
+.dia{overflow-x:auto;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:22px 18px;min-height:180px;display:grid;place-items:center}
+.dia svg{width:100%;max-width:1120px;min-width:560px;height:auto;display:block;margin:0 auto}
+.dia svg .node rect,.dia svg .node polygon,.dia svg .node path{rx:12px;ry:12px;stroke-width:2px!important}
+.dia svg .edgeLabel{font-size:12px!important}
+.compGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:14px}
+.compItem{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--d2);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.compItem b{display:block;font-size:14px;margin-bottom:2px;color:var(--ink)}
+.compItem span{color:var(--mute);font-size:13px;line-height:1.4;display:block}
+.recheck{border:2px solid var(--d5)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+tr.cur td{background:var(--card2)}
+.sev{font-weight:600}.sev.high{color:var(--bad)}.sev.medium{color:var(--d4)}.sev.low{color:var(--mute)}
+.hide{display:none}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>5D AI Design Coach</h1>
+    <span class="note" id="connNote">Powered by Gemini &amp; Cloud Firestore (asia-south1).</span>
+  </div>
+
+  <div class="hero">
+    <form class="panel" id="f">
+      <label for="idea">Your AI project idea (one line, max 500 characters)</label>
+      <textarea id="idea" placeholder="e.g. A crop-advice app for farmers in Telangana"></textarea>
+      <div class="row" id="samples"></div>
+      <div class="row">
+        <div style="flex:1 1 160px">
+          <label for="lang">Answer language</label>
+          <select id="lang"><option>English</option><option>Telugu</option><option>Hindi</option></select>
+        </div>
+        <button type="button" id="mic" class="mic hide" style="align-self:flex-end" aria-label="Speak your AI project idea">🎤 Speak idea</button>
+      </div>
+      <div class="row">
+        <button type="submit" class="go" id="go">Coach me</button>
+        <button type="button" id="stop" disabled>Stop</button>
+        <span class="note" id="status">Takes about 1 minute: 5 stages, each scored.</span>
+      </div>
+    </form>
+
+    <div>
+      <p class="mode hide" id="mode"></p>
+      <div class="pipe" id="pipe"></div>
+      <div class="flow"><b>Idea + language</b>→<b>Define</b>→<b>Design</b>→<b>Develop</b>→<b>Deploy</b>→<b>Debug</b>→<b>Report + run saved</b></div>
+      <p class="note" style="margin:8px 0 0">After every stage a rubric check scores it out of 25, including a check for invented facts. Below 18, the stage reruns once with the reviewer's fix.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Stage by stage: input, output, rubric</h2>
+    <div class="cards" id="cards"><p class="note">Run an idea to fill these in.</p></div>
+  </section>
+
+  <section id="report" class="hide">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
+      <h2 style="margin:0">Learner report</h2>
+      <div class="row" style="margin:0">
+        <button type="button" class="go chip" id="dlReport" style="min-height:44px">⬇ Download report</button>
+        <button type="button" class="chip" id="printReport" style="min-height:44px">🖨 Save PDF</button>
+        <select id="trLang" aria-label="Translate report language" style="width:auto;min-height:44px;padding:0 14px">
+          <option>English</option><option>Telugu</option><option>Hindi</option>
+        </select>
+        <button type="button" class="chip" id="trBtn" style="min-height:44px">Translate (Gemini 4 Helium)</button>
+        <span class="note" id="trNote"></span>
+      </div>
+    </div>
+    <div class="rep">
+      <div class="panel">
+        <h3>Overall score</h3>
+        <div class="big" id="overall" style="margin-top:10px"></div>
+        <p class="note" id="overallNote" style="margin-top:10px"></p>
+        <div class="lab" style="margin-top:16px">Model choice (from Design)</div>
+        <p id="modelChoice" style="margin:4px 0 0;font-weight:500"></p>
+        <p class="note" id="modelWhy" style="margin:4px 0 0"></p>
+      </div>
+      <div class="panel">
+        <h3>Build checklist (from Develop)</h3>
+        <ol id="check"></ol>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+        <div>
+          <h3>System architecture diagram (from Design)</h3>
+          <p class="note" id="diaSrc" style="margin:4px 0 0">Left-to-right component &amp; data-flow architecture.</p>
+        </div>
+        <div class="row" style="margin:0">
+          <button type="button" class="chip" id="copyMmd">Copy Mermaid</button>
+          <button type="button" class="chip" id="dlSvg">Download SVG</button>
+        </div>
+      </div>
+      <div class="dia" id="dia"></div>
+      <div class="compGrid" id="compGrid"></div>
+    </div>
+    <div class="panel" style="margin-top:16px">
+      <h3>Ranked failure risks (from Debug, grounded on 15 failure patterns)</h3>
+      <table class="stack"><thead><tr><th>#</th><th>Risk</th><th>Where</th><th>Why it fails</th><th>Fix</th><th>Severity</th></tr></thead><tbody id="risks"></tbody></table>
+      <div id="issuesBox" class="hide">
+        <div class="lab hot" style="margin-top:18px">Problems you reported, diagnosed</div>
+        <table class="stack"><thead><tr><th>Issue</th><th>Likely cause</th><th>Fix</th><th>Linked risk</th></tr></thead><tbody id="issues"></tbody></table>
+      </div>
+    </div>
+
+    <div class="panel recheck" style="margin-top:16px">
+      <h3>Came back after building? Re-check everything</h3>
+      <p class="note">Tell the coach what you built, what broke, speak your update, or upload an error log. All five stages run again against this plan, the rubric re-scores them, and every score shows how it moved. Leave the box empty to simply re-check the same plan.</p>
+      <label for="fb">What happened since this run (optional, max 8,000 characters)</label>
+      <textarea id="fb" placeholder="e.g. Built the WhatsApp bot. Gemini gave pesticide doses it wasn't sure of. Replies take 20 s on 2G. Telugu answers use English farming words."></textarea>
+      <div class="row">
+        <button type="button" class="re" id="re">Re-check everything</button>
+        <button type="button" class="mic hide" id="fbMic" aria-label="Speak your error report">🎤 Speak feedback</button>
+        <button type="button" id="upl">Upload log file</button>
+        <button type="button" id="dlErr">Download error log</button>
+        <input type="file" id="logf" accept=".txt,.log,.json,.csv,text/*" class="hide">
+        <span class="note" id="reStatus"></span>
+      </div>
+      <p class="note" id="uplNote" style="margin:8px 0 0">Upload log file adds the last 80 lines (max 6,000 chars) of a .txt, .log, .json or .csv file. Download error log saves the text box or the run's saved error log as a .txt file.</p>
+    </div>
+
+    <div class="panel" style="margin-top:16px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+        <h3>Run record (saved to Firestore)</h3>
+        <div class="row" style="margin:0">
+          <button type="button" id="dlRecReport">Download report</button>
+          <button type="button" id="dl">Download JSON</button>
+          <button type="button" id="dlRecErr">Download error log</button>
+          <button type="button" id="copy">Copy JSON</button>
+        </div>
+      </div>
+      <p class="note" id="saveNote"></p>
+      <pre id="session"></pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>Run history</h2>
+    <p class="note" id="histNote">Loading saved runs from Firestore…</p>
+    <div class="panel"><table class="stack"><thead><tr><th>When</th><th>Idea</th><th>Language</th><th>Run</th><th>Score</th><th>Change</th><th></th></tr></thead><tbody id="histRows"></tbody></table></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=String(x);return e};
+
+const STAGES=[
+  {id:"define",name:"Define",c:"var(--d1)",gem:"Gemini 4 Helium"},
+  {id:"design",name:"Design",c:"var(--d2)",gem:"Gemini 4 Helium"},
+  {id:"develop",name:"Develop",c:"var(--d3)",gem:"Gemini 4 Helium"},
+  {id:"deploy",name:"Deploy",c:"var(--d4)",gem:"Gemini 4 Helium"},
+  {id:"debug",name:"Debug",c:"var(--d5)",gem:"Gemini 4 Helium"}
+];
+const CRIT=[["specific","Specific"],["consistent","Consistent"],["buildable","Buildable"],["honest","Honest"],["clear","Clear"]];
+const SAMPLES=[
+  "A crop-advice app for farmers in Telangana",
+  "A doubt-solver for Class 10 maths students",
+  "A chatbot that answers college admission questions"
+];
+const SPEECH_LANG={"English":"en-IN","Telugu":"te-IN","Hindi":"hi-IN"};
+const KEYL=k=>k.replace(/_/g," ").replace(/^./,c=>c.toUpperCase());
+const fmtT=ms=>new Date(ms).toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const sgn=d=>d>0?`↑${d}`:d<0?`↓${-d}`:"=";
+
+let runAbort=null,last=null,cur={base:null,feedback:""},hist=[];
+let state=STAGES.map(()=>({}));
+const baseScore=i=>cur.base?.stages?.[STAGES[i].id]?.rubric?.total;
+
+function drawMode(){
+  const m=$("mode");
+  if(!cur.base){m.classList.add("hide");return}
+  const summary=cur.feedback?(cur.feedback.length>160?cur.feedback.slice(0,160).replace(/\s+/g," ")+"… (full report saved with the run)":cur.feedback):"";
+  m.textContent=`Re-check of the run from ${fmtT(cur.base.created_at)} (score ${cur.base.overall_score} / 125)`+(summary?`. You reported: ${summary}`:". No new report: re-checking the same plan.");
+  m.classList.remove("hide");
+}
+
+function drawPipe(active){
+  $("pipe").replaceChildren(...STAGES.map((s,i)=>{
+    const r=state[i],d=el("div","st"+(i===active?" run":""));d.style.setProperty("--c",s.c);
+    const sub=r.err?"Error":r.rubric?`${((r.ms||0)/1000).toFixed(1)} s · ${r.attempts} attempt${r.attempts>1?"s":""}`:i===active?"Thinking…":"Waiting";
+    const mid=el("div");mid.append(el("div","t",s.name),el("div","s",sub));
+    const sc=el("div","sc",r.rubric?r.rubric.total:"–");
+    const b=baseScore(i);
+    if(r.rubric&&b!=null){const dd=r.rubric.total-b;sc.append(el("small",dd>0?"up":dd<0?"dn":null,`${sgn(dd)} vs ${b}`))}
+    else sc.append(el("small",null,"/ 25"));
+    d.append(el("div","n",i+1),mid,sc);return d;
+  }));
+}
+
+function renderVal(v){
+  if(Array.isArray(v)){const ul=el("ul");v.forEach(x=>ul.append(el("li",null,typeof x==="object"&&x?Object.values(x).join(" — "):x)));return ul}
+  if(v&&typeof v==="object")return el("p",null,Object.entries(v).map(([k,x])=>k+": "+x).join("; "));
+  return el("p",null,v);
+}
+
+function drawCards(){
+  const box=$("cards");box.replaceChildren();
+  STAGES.forEach((s,i)=>{
+    const r=state[i];if(!r.input&&!r.err)return;
+    const c=el("div","card");c.style.setProperty("--c",s.c);
+    const hd=el("div","hd");
+    const modelNote=r.modelUsed?`${r.modelUsed}${r.fallbackUsed?" (fallback)":""} + rubric`:`One ${s.gem} call + rubric call`;
+    hd.append(el("h3",null,`${i+1}. ${s.name}`),el("span","note",modelNote));
+    c.append(hd);
+    if(r.err){c.append(el("p","err",r.err));box.append(c);return}
+    const io=el("div","io"),L=el("div"),R=el("div");
+    L.append(
+      el("div","lab","Input"),
+      el("p",null,`Idea: ${r.input.idea}`),
+      el("p",null,`Language: ${r.input.lang}`),
+      el("p",null,"Earlier stages: "+(r.input.earlier.join(", ")||"none"))
+    );
+    if(cur.base)L.append(el("p",null,`Earlier ${s.name} answer + its score`+(cur.feedback?" + your report":"")));
+    if(r.input.hint)L.append(el("p","note","Rerun with fix: "+r.input.hint));
+    if(r.rubric){
+      L.append(el("div","lab","Rubric score"));
+      const rb=el("div","rub");
+      CRIT.forEach(([k,n])=>{
+        const v=r.rubric.scores[k]||0,b=el("div","bar"),i2=el("i"),sp=el("span");
+        sp.style.width=(v*20)+"%";i2.append(sp);b.append(el("span",null,n),i2,el("span",null,v));rb.append(b);
+      });
+      const bs=baseScore(i);
+      L.append(rb,el("p","pass "+(r.rubric.pass?"y":"n"),`${r.rubric.total} / 25 · ${r.rubric.pass?"Pass":"Below 18"}`+(bs!=null?` (was ${bs})`:"")));
+      if(r.rubric.fix_hint)L.append(el("p","note","Reviewer: "+r.rubric.fix_hint));
+    }else if(r.output){
+      L.append(el("p","note","Scoring…"));
+    }
+    R.append(el("div","lab","Output"));
+    if(r.output){
+      Object.entries(r.output).forEach(([k,v])=>{
+        if(k==="mermaid")return;
+        R.append(el("div","lab"+(k==="changes_since_last"||k==="reported_issues"?" hot":""),KEYL(k)),renderVal(v));
+      });
+    }else{
+      R.append(el("p","note","Thinking…"));
+    }
+    io.append(L,R);c.append(io);
+    if(r.output){
+      const dt=el("details"),sm=el("summary",null,"Show raw JSON (what the API returns)");
+      dt.append(sm,el("pre",null,JSON.stringify(r.output,null,2)));
+      c.append(dt);
+    }
+    box.append(c);
+  });
+}
+
+const busy=b=>{
+  $("go").disabled=b;$("re").disabled=b;$("stop").disabled=!b;
+  document.querySelectorAll(".open").forEach(x=>x.disabled=b);
+};
+
+let lastMermaidCode="",lastSvgMarkup="";
+
+function cleanM(c){
+  c=String(c||"").replace(/^```(?:mermaid)?\s*/i,"").replace(/```\s*$/,"").trim();
+  c=c.replace(/\\n/g,"\n");
+  // Ensure newline immediately after flowchart/graph direction header (fixes `flowchart LR A[...] --> B[...]`)
+  c=c.replace(/^(?:flowchart|graph)\s+(?:LR|RL|TD|TB|BT)\b[ \t]*/i,m=>m.trim()+"\n");
+  if(!/^(flowchart|graph)\b/i.test(c))c="flowchart LR\n"+c;
+  // Force TD/TB to LR so architecture always reads cleanly left-to-right
+  c=c.replace(/^(flowchart|graph)\s+(?:TD|TB)\b/i,"$1 LR");
+  // Remove HTML tags like <br/> inside labels that render literally under securityLevel: strict
+  c=c.replace(/<br\s*\/?>/gi," - ");
+  // Deduplicate reverse back-arrows (B --> A when A --> B already exists) to eliminate messy loops
+  const seenPairs=new Set(),cleanLines=[];
+  for(const rawLine of c.split(/\r?\n/)){
+    const line=rawLine.trim();
+    if(!line)continue;
+    const m=line.match(/^([A-Za-z0-9_]+)(?:\[[^\]]*\])?\s*--+>(?:\|[^|]*\|)?\s*([A-Za-z0-9_]+)/);
+    if(m){
+      const a=m[1],b=m[2];
+      if(seenPairs.has(b+"->"+a)&&!line.includes("[")){
+        continue; // drop pure return loop arrow so layout stays clean left-to-right
+      }
+      seenPairs.add(a+"->"+b);
+    }
+    cleanLines.push(rawLine);
+  }
+  return cleanLines.join("\n");
+}
+
+function buildM(d){
+  const comps=(d.components||[]).slice(0,8);
+  const lab=s=>String(s||"").replace(/["\[\]{}()<>|#;`]/g," ").replace(/\s+/g," ").trim()||"Component";
+  const find=n=>{
+    const x=lab(n).toLowerCase();
+    return comps.findIndex(c=>{
+      const y=lab(c.name).toLowerCase();
+      return y===x||y.includes(x)||x.includes(y);
+    });
+  };
+  const out=["flowchart LR",...comps.map((c,i)=>`  n${i}["${i+1}. ${lab(c.name)}"]`)];
+  const n0=out.length,seen=new Set();
+  (d.data_flow||[]).forEach(f=>{
+    const p=String(f).split(/\s*(?:-->|->|→)\s*/);
+    for(let k=0;k<p.length-1;k++){
+      const a=find(p[k]),b=find(p[k+1]);
+      if(a>=0&&b>=0&&a!==b){
+        const key=`${a}->${b}`,rev=`${b}->${a}`;
+        if(!seen.has(key)&&!seen.has(rev)){
+          seen.add(key);
+          out.push(`  n${a} --> n${b}`);
+        }
+      }
+    }
+  });
+  if(out.length===n0)comps.forEach((_,i)=>{if(i)out.push(`  n${i-1} --> n${i}`)});
+  return out.join("\n");
+}
+
+async function showReport(rec){
+  last=rec;const g=id=>rec.stages?.[id]?.output||{};
+  $("overall").textContent=`${rec.overall_score} / 125`;
+  let note=`Sum of the five rubric totals. Reruns: ${Object.values(rec.stages||{}).filter(x=>x.attempts>1).length}. Duration: ${rec.duration_s||0} s.`;
+  if(cur.base){const d=rec.overall_score-cur.base.overall_score;note+=` Last run: ${cur.base.overall_score} / 125 (${sgn(d)}).`}
+  $("overallNote").textContent=note;
+  $("modelChoice").textContent=g("design").model_choice||"—";
+  $("modelWhy").textContent=g("design").why||"";
+  $("check").replaceChildren(...(g("develop").build_checklist||[]).map(x=>{
+    const li=el("li",null,x.task||"");
+    if(x.done_when)li.append(el("div","note","Done when: "+x.done_when));
+    return li;
+  }));
+  $("risks").replaceChildren(...(g("debug").risks||[]).map(r=>{
+    const tr=el("tr"),sev=String(r.severity||"").toLowerCase();
+    [r.rank,r.pattern,r.where,r.why_it_fails,r.fix].forEach(v=>tr.append(el("td",null,v??"")));
+    tr.append(el("td","sev "+sev,sev));
+    return tr;
+  }));
+  const iss=g("debug").reported_issues||[];
+  $("issuesBox").classList.toggle("hide",!iss.length);
+  $("issues").replaceChildren(...iss.map(x=>{
+    const tr=el("tr");
+    [x.issue,x.likely_cause,x.fix,x.linked_risk].forEach(v=>tr.append(el("td",null,v??"")));
+    return tr;
+  }));
+
+  // Render component role cards underneath the diagram
+  const comps=g("design").components||[];
+  const colors=["var(--d1)","var(--d2)","var(--d3)","var(--d4)","var(--d5)"];
+  $("compGrid").replaceChildren(...comps.map((c,idx)=>{
+    const item=el("div","compItem");
+    item.style.borderLeftColor=colors[idx%colors.length];
+    item.append(el("b",null,`${idx+1}. ${c.name||"Component"}`),el("span",null,c.role||""));
+    return item;
+  }));
+
+  const dia=$("dia");dia.replaceChildren(el("p","note","Drawing architecture…"));
+  lastMermaidCode="";lastSvgMarkup="";
+  try{
+    const dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+    mermaid.initialize({
+      startOnLoad:false,
+      securityLevel:"strict",
+      theme:"base",
+      flowchart:{curve:"basis",padding:18,nodeSpacing:48,rankSpacing:68,useMaxWidth:true},
+      themeVariables:dark?{
+        background:"#282a2c",
+        primaryColor:"#1e293b",
+        primaryTextColor:"#f1f5f9",
+        primaryBorderColor:"#4c8df6",
+        lineColor:"#8ab4f8",
+        secondaryColor:"#282a2c",
+        tertiaryColor:"#1e1f20",
+        edgeLabelBackground:"#1e1f20",
+        fontFamily:"Inter, system-ui, sans-serif",
+        fontSize:"14px"
+      }:{
+        background:"#eef0f4",
+        primaryColor:"#e8f0fe",
+        primaryTextColor:"#1b1c1d",
+        primaryBorderColor:"#4c8df6",
+        lineColor:"#4c8df6",
+        secondaryColor:"#ffffff",
+        tertiaryColor:"#f6f7f9",
+        edgeLabelBackground:"#ffffff",
+        fontFamily:"Inter, system-ui, sans-serif",
+        fontSize:"14px"
+      }
+    });
+    const rawMermaid=g("design").mermaid||"";
+    let code=rawMermaid.trim()?cleanM(rawMermaid):buildM(g("design"));
+    let src="Drawn left-to-right from the Design stage architecture.";
+    try{
+      await mermaid.parse(code);
+      // If diagram has <= 3 nodes while components has >= 4, build richer diagram from components + data_flow
+      const nodeCount=(code.match(/\[/g)||[]).length;
+      if(nodeCount<4&&comps.length>=4){
+        code=buildM(g("design"));
+        src="Built left-to-right from Design components and data flow.";
+      }
+    }catch(e){
+      code=buildM(g("design"));
+      src="Auto-repaired left-to-right from Design components and data flow.";
+    }
+    lastMermaidCode=code;
+    const mid="m"+Date.now();
+    try{
+      const {svg}=await mermaid.render(mid,code);
+      lastSvgMarkup=svg;
+      dia.innerHTML=svg;
+      $("diaSrc").textContent=src;
+    }finally{
+      document.querySelectorAll(`#d${mid},#${mid}`).forEach(n=>{if(!dia.contains(n))n.remove()});
+    }
+  }catch(e){
+    const ul=el("ul");comps.forEach(c=>ul.append(el("li",null,`${c.name}: ${c.role}`)));
+    dia.replaceChildren(el("p","note","Diagram code didn't parse, so here are the components:"),ul);
+  }
+  $("session").textContent=JSON.stringify(rec,null,2);
+  $("reStatus").textContent=`Re-checks the run from ${fmtT(rec.created_at)}.`;
+  $("report").classList.remove("hide");
+  renderHist();
+}
+
+function downloadBlob(filename, content, mime){
+  const blob=new Blob([content],{type:mime});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},100);
+}
+
+function slugIdea(idea){
+  return String(idea||"idea").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"idea";
+}
+
+function downloadErrorLog(){
+  const text=($("fb").value||"").trim()||(last&&last.feedback?String(last.feedback).trim():"");
+  const stamp=new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
+  const name=`5d-error-log-${slugIdea(last?.idea||$("idea").value)}-${stamp}.txt`;
+  if(!text){
+    const placeholder="# No error log or feedback entered yet.\n# Paste logs or upload a file in the Re-check box.\n";
+    downloadBlob(name,placeholder,"text/plain;charset=utf-8");
+    $("uplNote").textContent=`Downloaded empty error log template (${name}).`;
+    return;
+  }
+  downloadBlob(name,text,"text/plain;charset=utf-8");
+  $("uplNote").textContent=`Downloaded ${name}.`;
+  $("saveNote").textContent=`Downloaded error log ${name}.`;
+}
+
+async function loadHistory(){
+  try{
+    const res=await fetch("/api/runs?limit=30");
+    if(!res.ok)throw new Error(`HTTP ${res.status}`);
+    const data=await res.json();
+    hist=data.runs||[];
+    $("histNote").textContent=hist.length?`${hist.length} saved run${hist.length>1?"s":""}. Every run and re-check is saved in Firestore.`:"No runs saved yet. Your first run will appear here.";
+    renderHist();
+  }catch(e){
+    $("histNote").textContent="Couldn't load run history: "+(e&&e.message||e);
+  }
+}
+
+function renderHist(){
+  const rows=$("histRows");
+  if(!hist.length){rows.replaceChildren();return}
+  rows.replaceChildren(...hist.map(h=>{
+    const tr=el("tr",last&&last.id===h.id?"cur":null),par=hist.find(p=>p.id===h.parent);
+    const d=par?h.overall_score-par.overall_score:null;
+    tr.append(
+      el("td",null,fmtT(h.created_at)),
+      el("td",null,h.idea),
+      el("td",null,h.lang),
+      el("td",null,h.kind+(h.feedback?" (with report)":"")),
+      el("td",null,`${h.overall_score} / 125`),
+      el("td",d==null?null:d>0?"up":d<0?"dn":null,d==null?"":sgn(d))
+    );
+    const td=el("td"),b=el("button","chip open","Open");
+    b.type="button";b.onclick=()=>openRun(h);td.append(b);tr.append(td);
+    return tr;
+  }));
+}
+
+function openRun(rec){
+  if(runAbort&&!runAbort.signal.aborted&&!$("stop").disabled)return;
+  cur={base:hist.find(h=>h.id===rec.parent)||null,feedback:rec.feedback||""};
+  const earlier=[];
+  const stageModel=rec.model_versions?.stages||"gemini-4-helium";
+  const debugModel=rec.model_versions?.debug_and_rubric||stageModel;
+  state=STAGES.map(s=>{
+    const x=rec.stages?.[s.id]||{};
+    const mUsed=s.id==="debug"?debugModel:stageModel;
+    const r={input:{idea:rec.idea,lang:rec.lang,earlier:[...earlier],hint:""},output:x.output,rubric:x.rubric,attempts:x.attempts||1,ms:x.ms||0,modelUsed:mUsed};
+    earlier.push(s.name);
+    return r;
+  });
+  $("idea").value=rec.idea;$("lang").value=rec.lang;
+  $("fb").value=rec.feedback||"";
+  drawMode();drawPipe(-1);drawCards();showReport(rec);
+  $("saveNote").textContent=`Saved as runs/${rec.id}.`;
+  $("status").textContent=`Showing the run from ${fmtT(rec.created_at)}.`;
+  scrollTo({top:0,behavior:"smooth"});
+}
+
+async function streamRun(endpoint, payload, idea, lang, ctx){
+  runAbort=new AbortController();
+  cur=ctx;
+  state=STAGES.map(()=>({}));
+  $("report").classList.add("hide");
+  drawMode();drawPipe(-1);drawCards();
+  busy(true);
+  $("status").textContent="Starting…";
+
+  try{
+    const res=await fetch(endpoint,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload),
+      signal:runAbort.signal
+    });
+    if(!res.ok){
+      let detail=`HTTP ${res.status}`;
+      try{const j=await res.json();detail=j.detail||detail}catch(_){}
+      throw new Error(detail);
+    }
+    const reader=res.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer="";
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const chunks=buffer.split("\n\n");
+      buffer=chunks.pop()||"";
+      for(const chunk of chunks){
+        let evName="message",dataLine="";
+        for(const line of chunk.split("\n")){
+          if(line.startsWith("event:"))evName=line.slice(6).trim();
+          else if(line.startsWith("data:"))dataLine+=line.slice(5).trim();
+        }
+        if(!dataLine)continue;
+        let d={};
+        try{d=JSON.parse(dataLine)}catch(_){continue}
+        if(evName==="stage_start"||evName==="stage_rerun"){
+          const r=state[d.index];
+          r.attempts=d.attempt;
+          r.input={idea,lang,earlier:d.earlier||[],hint:d.hint||""};
+          r.output=null;r.rubric=null;r.err=null;
+          $("status").textContent=`${d.name}: ${evName==="stage_rerun"?"rerunning with fix…":"answering…"}`;
+          drawPipe(d.index);drawCards();
+        }else if(evName==="stage_output"){
+          const r=state[d.index];
+          r.output=d.output;r.modelUsed=d.model;r.fallbackUsed=d.fallback_used;
+          $("status").textContent=`${STAGES[d.index].name}: scoring…`;
+          drawCards();
+        }else if(evName==="stage_scored"){
+          const r=state[d.index];
+          r.rubric=d.rubric;r.ms=d.ms;
+          drawPipe(d.index+1);drawCards();
+        }else if(evName==="error"){
+          const i=typeof d.index==="number"?d.index:state.findIndex(x=>!x.rubric);
+          if(i>=0)state[i].err=d.message||"Stage error";
+          $("status").textContent=d.message||"Error running pipeline.";
+          drawPipe(-1);drawCards();
+        }else if(evName==="done"){
+          const rec=d.record;
+          $("status").textContent=`Done in ${rec.duration_s} s.`;
+          $("saveNote").textContent=d.saved?`Saved as runs/${rec.id}.`:`Not saved: ${d.save_error||"Firestore error"}`;
+          if(!ctx.base)$("fb").value="";
+          await showReport(rec);
+          await loadHistory();
+        }
+      }
+    }
+  }catch(e){
+    const msg=(e&&e.name==="AbortError")?"Stopped.":(e&&e.message||String(e));
+    $("status").textContent=msg;
+    const i=state.findIndex(r=>!r.rubric&&r.input);
+    if(i>=0&&e?.name!=="AbortError")state[i].err=msg;
+    drawPipe(-1);drawCards();
+  }finally{
+    busy(false);
+  }
+}
+
+$("samples").replaceChildren(...SAMPLES.map(t=>{
+  const b=el("button","chip",t);b.type="button";
+  b.onclick=()=>{$("idea").value=t;$("idea").dispatchEvent(new Event("input",{bubbles:true}))};
+  return b;
+}));
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const idea=$("idea").value.trim();
+  if(!idea){$("status").textContent="Type an idea first.";$("idea").focus();return}
+  if(idea.length>500){$("status").textContent=`Idea is too long (${idea.length} chars). Keep it under 500 characters.`;$("idea").focus();return}
+  streamRun("/api/coach",{idea,lang:$("lang").value},idea,$("lang").value,{base:null,feedback:""});
+});
+
+$("re").onclick=()=>{
+  if(!last)return;
+  const fb=$("fb").value.trim();
+  if(fb.length>8000){$("reStatus").textContent=`Report too long (${fb.length} chars). Max 8,000 characters.`;return}
+  $("idea").value=last.idea;$("lang").value=last.lang;
+  scrollTo({top:0,behavior:"smooth"});
+  streamRun("/api/recheck",{run_id:last.id,feedback:fb},last.idea,last.lang,{base:last,feedback:fb});
+};
+
+$("stop").onclick=()=>runAbort&&runAbort.abort();
+
+$("upl").onclick=()=>$("logf").click();
+$("logf").onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>5e6){$("uplNote").textContent=`${f.name} is over 5 MB. Copy the error lines by hand instead.`;return}
+  try{
+    const lines=(await f.text()).split(/\r?\n/).filter(l=>l.trim());
+    let keep=lines.slice(-80).join("\n");if(keep.length>6000)keep=keep.slice(-6000);
+    const box=$("fb"),head=`ERROR LOG (${f.name}, last ${Math.min(80,lines.length)} of ${lines.length} lines):`;
+    box.value=(box.value.trim()?box.value.trim()+"\n\n":"")+head+"\n"+keep;
+    box.dispatchEvent(new Event("input",{bubbles:true}));
+    $("uplNote").textContent=`Added ${Math.min(80,lines.length)} lines from ${f.name}. Review the box, then click Re-check everything.`;
+  }catch(err){$("uplNote").textContent="Couldn't read that file: "+(err&&err.message||err)}
+};
+
+$("dlErr").onclick=downloadErrorLog;
+$("dlRecErr").onclick=downloadErrorLog;
+
+$("dl").onclick=()=>{
+  if(!last)return;
+  const name=`5d-run-${slugIdea(last.idea)}-${new Date(last.created_at).toISOString().slice(0,16).replace(/[:T]/g,"-")}.json`;
+  downloadBlob(name,JSON.stringify(last,null,2),"application/json");
+  $("saveNote").textContent=`Downloaded ${name}.`;
+};
+
+$("copy").onclick=()=>{
+  navigator.clipboard.writeText($("session").textContent).then(
+    ()=>$("copy").textContent="Copied",
+    ()=>$("copy").textContent="Select and copy the text"
+  );
+};
+
+$("copyMmd").onclick=()=>{
+  if(!lastMermaidCode)return;
+  navigator.clipboard.writeText(lastMermaidCode).then(
+    ()=>{$("copyMmd").textContent="Copied!";setTimeout(()=>$("copyMmd").textContent="Copy Mermaid",1500)},
+    ()=>$("copyMmd").textContent="Failed"
+  );
+};
+
+$("dlSvg").onclick=()=>{
+  if(!lastSvgMarkup||!last)return;
+  const name=`5d-architecture-${slugIdea(last.idea)}.svg`;
+  downloadBlob(name,lastSvgMarkup,"image/svg+xml;charset=utf-8");
+  $("diaSrc").textContent=`Downloaded ${name}.`;
+};
+
+const escHtml=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+function fmtValHtml(v){
+  if(Array.isArray(v)){
+    if(!v.length)return `<p class="muted">—</p>`;
+    return `<ul>${v.map(x=>`<li>${escHtml(typeof x==="object"&&x?Object.values(x).join(" — "):x)}</li>`).join("")}</ul>`;
+  }
+  if(v&&typeof v==="object"){
+    return `<p>${escHtml(Object.entries(v).map(([k,x])=>`${k}: ${x}`).join("; "))}</p>`;
+  }
+  return `<p>${escHtml(v??"—")}</p>`;
+}
+
+async function renderLightMermaidSvg(){
+  if(!lastMermaidCode)return lastSvgMarkup||"";
+  try{
+    mermaid.initialize({
+      startOnLoad:false,
+      securityLevel:"strict",
+      theme:"base",
+      flowchart:{curve:"basis",padding:18,nodeSpacing:48,rankSpacing:68,useMaxWidth:true},
+      themeVariables:{
+        background:"#f8fafc",
+        primaryColor:"#e8f0fe",
+        primaryTextColor:"#0f172a",
+        primaryBorderColor:"#4c8df6",
+        lineColor:"#3b82f6",
+        secondaryColor:"#ffffff",
+        tertiaryColor:"#f1f5f9",
+        edgeLabelBackground:"#ffffff",
+        fontFamily:"Inter, system-ui, sans-serif",
+        fontSize:"14px"
+      }
+    });
+    const mid="mexp"+Date.now();
+    try{
+      const {svg}=await mermaid.render(mid,lastMermaidCode);
+      return svg;
+    }finally{
+      document.querySelectorAll(`#d${mid},#${mid}`).forEach(n=>n.remove());
+    }
+  }catch(_){
+    return lastSvgMarkup||"";
+  }
+}
+
+async function buildStandaloneReportHtml(rec, autoPrint=false){
+  const svg=await renderLightMermaidSvg();
+  const g=id=>rec.stages?.[id]?.output||{};
+  const comps=g("design").components||[];
+  const checklist=g("develop").build_checklist||[];
+  const risks=g("debug").risks||[];
+  const issues=g("debug").reported_issues||[];
+  const stageColors=["#4c8df6","#6c72eb","#9468d6","#b85fae","#d2617a"];
+  const modelsStr=rec.model_versions?Object.entries(rec.model_versions).filter(([k])=>k!=="fallbacks").map(([k,v])=>`${k}: ${v}`).join(" · "):"gemini-4-helium";
+  const deltaStr=cur.base?` (Last run: ${cur.base.overall_score} / 125, ${sgn(rec.overall_score-cur.base.overall_score)})`:"";
+
+  const stagesHtml=STAGES.map((s,idx)=>{
+    const st=rec.stages?.[s.id]||{};
+    const rb=st.rubric||{scores:{},total:0,pass:false,fix_hint:""};
+    const outEntries=Object.entries(st.output||{}).filter(([k])=>k!=="mermaid");
+    const bars=CRIT.map(([k,n])=>{
+      const v=rb.scores?.[k]||0;
+      return `<div class="bar"><span>${escHtml(n)}</span><i><span style="width:${v*20}%;background:${stageColors[idx]}"></span></i><b>${v}</b></div>`;
+    }).join("");
+    return `<div class="card" style="border-top:4px solid ${stageColors[idx]}">
+      <div class="card-hd">
+        <h3>${idx+1}. ${escHtml(s.name)}</h3>
+        <span class="badge ${rb.pass?"ok":"bad"}">${rb.total||0} / 25 · ${rb.pass?"Pass":"Below 18"} (${st.attempts||1} attempt${(st.attempts||1)>1?"s":""}, ${((st.ms||0)/1000).toFixed(1)}s)</span>
+      </div>
+      <div class="io">
+        <div>
+          <div class="lab">Rubric Breakdown</div>
+          <div class="rub">${bars}</div>
+          ${rb.fix_hint?`<p class="muted" style="margin-top:8px"><b>Reviewer:</b> ${escHtml(rb.fix_hint)}</p>`:""}
+        </div>
+        <div>
+          ${outEntries.map(([k,v])=>`<div class="lab">${escHtml(KEYL(k))}</div>${fmtValHtml(v)}`).join("")}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5D AI Design Coach Report — ${escHtml(rec.idea)}</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6f8fb;color:#0f172a;font:15px/1.55 Inter,system-ui,-apple-system,sans-serif;padding:28px 18px 60px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px}
+  h1{margin:0;font-size:28px;font-weight:700;color:#0f172a}
+  h2{margin:26px 0 12px;font-size:20px;font-weight:600}
+  h3{margin:0;font-size:17px;font-weight:600}
+  .muted{color:#475569;font-size:13.5px;margin:4px 0 0}
+  .btn{background:#4c8df6;color:#fff;border:0;border-radius:20px;padding:10px 18px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+  .grid2{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+  @media(max-width:760px){.grid2,.io{grid-template-columns:1fr!important}}
+  .panel,.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 20px;margin-bottom:16px}
+  .big{font-size:48px;font-weight:300;line-height:1;color:#1e40af;margin:8px 0}
+  .dia{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:20px;overflow-x:auto;text-align:center}
+  .dia svg{width:100%;max-width:980px;height:auto;display:block;margin:0 auto}
+  .dia svg .node rect,.dia svg .node polygon,.dia svg .node path{rx:12px;ry:12px;stroke-width:2px!important}
+  .compGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+  .compItem{background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #6c72eb;border-radius:8px;padding:8px 12px;font-size:13px}
+  .compItem b{display:block;margin-bottom:2px;color:#0f172a}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+  th{color:#475569;font-weight:600}
+  .sev-high{color:#dc2626;font-weight:600}.sev-medium{color:#9333ea;font-weight:600}.sev-low{color:#64748b;font-weight:600}
+  .card-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+  .badge{font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:12px;background:#f1f5f9}
+  .badge.ok{background:#dcfce7;color:#166534}.badge.bad{background:#fee2e2;color:#991b1b}
+  .io{display:grid;grid-template-columns:260px 1fr;gap:18px}
+  .lab{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#64748b;margin:10px 0 4px}
+  .rub{display:grid;gap:6px}
+  .bar{display:grid;grid-template-columns:84px 1fr 22px;gap:8px;align-items:center;font-size:13px}
+  .bar i{display:block;height:8px;border-radius:4px;background:#e2e8f0;overflow:hidden}
+  .bar i span{display:block;height:100%}
+  ul,ol{margin:4px 0;padding-left:20px}li{margin:3px 0}p{margin:3px 0}
+  pre{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;font:12.5px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  @media print{body{background:#fff;padding:0}.no-print{display:none!important}.panel,.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>5D AI Design Coach — Blueprint &amp; Risk Report</h1>
+      <p class="muted"><b>Idea:</b> ${escHtml(rec.idea)} &nbsp;|&nbsp; <b>Language:</b> ${escHtml(rec.lang)} &nbsp;|&nbsp; <b>Run:</b> ${escHtml(rec.kind)} (<code>${escHtml(rec.id)}</code>) &nbsp;|&nbsp; <b>Date:</b> ${escHtml(fmtT(rec.created_at))}</p>
+      <p class="muted"><b>Models:</b> ${escHtml(modelsStr)} &nbsp;|&nbsp; <b>Duration:</b> ${escHtml(rec.duration_s||0)} s</p>
+    </div>
+    <button class="btn no-print" onclick="window.print()">🖨 Print / Save as PDF</button>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>Overall Score</h3>
+      <div class="big">${escHtml(rec.overall_score)} / 125</div>
+      <p class="muted">Sum of 5 stage rubrics${escHtml(deltaStr)}</p>
+      <div class="lab" style="margin-top:14px">Model Choice (from Design)</div>
+      <p><b>${escHtml(g("design").model_choice||"—")}</b></p>
+      <p class="muted">${escHtml(g("design").why||"")}</p>
+    </div>
+    <div class="panel">
+      <h3>Build Checklist (from Develop)</h3>
+      <ol>${checklist.map(x=>`<li><b>${escHtml(x.task||"")}</b>${x.done_when?`<div class="muted">Done when: ${escHtml(x.done_when)}</div>`:""}</li>`).join("")}</ol>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>System Architecture Diagram (from Design)</h3>
+    <p class="muted" style="margin-bottom:12px">Left-to-right component &amp; data-flow diagram (Mermaid SVG embedded).</p>
+    <div class="dia">${svg||"<p class='muted'>Diagram not available.</p>"}</div>
+    <div class="compGrid">
+      ${comps.map((c,i)=>`<div class="compItem"><b>${i+1}. ${escHtml(c.name||"Component")}</b><span>${escHtml(c.role||"")}</span></div>`).join("")}
+    </div>
+    ${lastMermaidCode?`<details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Mermaid source code</summary><pre>${escHtml(lastMermaidCode)}</pre></details>`:""}
+  </div>
+
+  <div class="panel">
+    <h3>Ranked Failure Risks (from Debug, grounded on F01–F15)</h3>
+    <table>
+      <thead><tr><th>#</th><th>Risk</th><th>Where</th><th>Why it fails</th><th>Fix</th><th>Severity</th></tr></thead>
+      <tbody>${risks.map(r=>{const sv=String(r.severity||"").toLowerCase();return `<tr><td>${escHtml(r.rank)}</td><td>${escHtml(r.pattern)}</td><td>${escHtml(r.where)}</td><td>${escHtml(r.why_it_fails)}</td><td>${escHtml(r.fix)}</td><td class="sev-${escHtml(sv)}">${escHtml(sv)}</td></tr>`}).join("")}</tbody>
+    </table>
+    ${issues.length?`<h3 style="margin-top:18px;color:#be123c">Problems Reported, Diagnosed</h3>
+    <table>
+      <thead><tr><th>Issue</th><th>Likely cause</th><th>Fix</th><th>Linked risk</th></tr></thead>
+      <tbody>${issues.map(x=>`<tr><td>${escHtml(x.issue)}</td><td>${escHtml(x.likely_cause)}</td><td>${escHtml(x.fix)}</td><td>${escHtml(x.linked_risk)}</td></tr>`).join("")}</tbody>
+    </table>`:""}
+  </div>
+
+  <h2>Stage-by-Stage Outputs &amp; Rubric Scores</h2>
+  ${stagesHtml}
+
+  ${rec.feedback?`<div class="panel"><h3>Attached Error Log / Learner Report</h3><pre>${escHtml(rec.feedback)}</pre></div>`:""}
+</div>
+${autoPrint?`<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),250));<\/script>`:""}
+</body>
+</html>`;
+}
+
+async function downloadReportWithDiagram(){
+  if(!last)return;
+  const stamp=new Date(last.created_at).toISOString().slice(0,16).replace(/[:T]/g,"-");
+  const name=`5d-report-${slugIdea(last.idea)}-${stamp}.html`;
+  $("trNote").textContent="Preparing report with Mermaid diagram…";
+  const html=await buildStandaloneReportHtml(last,false);
+  downloadBlob(name,html,"text/html;charset=utf-8");
+  $("trNote").textContent=`Downloaded ${name} (includes Mermaid diagram).`;
+  $("saveNote").textContent=`Downloaded full report ${name}.`;
+}
+
+async function printReportAsPdf(){
+  if(!last)return;
+  const html=await buildStandaloneReportHtml(last,true);
+  const w=window.open("","_blank");
+  if(!w){
+    $("trNote").textContent="Pop-up blocked — click '⬇ Download report' instead and open the HTML file to print.";
+    return;
+  }
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+}
+
+$("dlReport").onclick=downloadReportWithDiagram;
+$("dlRecReport").onclick=downloadReportWithDiagram;
+$("printReport").onclick=printReportAsPdf;
+
+$("trBtn").onclick=async()=>{
+  if(!last)return;
+  const target=$("trLang").value;
+  $("trBtn").disabled=true;
+  $("trNote").textContent=`Translating to ${target} with gemini-4-helium…`;
+  try{
+    const res=await fetch("/api/translate",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({run_id:last.id,target_lang:target})
+    });
+    if(!res.ok){
+      let detail=`HTTP ${res.status}`;
+      try{const j=await res.json();detail=j.detail||detail}catch(_){}
+      throw new Error(detail);
+    }
+    const data=await res.json();
+    const rec=data.record;
+    const earlier=[];
+    state=STAGES.map(s=>{
+      const x=rec.stages?.[s.id]||{};
+      const r={input:{idea:rec.idea,lang:rec.lang,earlier:[...earlier],hint:""},output:x.output,rubric:x.rubric,attempts:x.attempts||1,ms:x.ms||0};
+      earlier.push(s.name);
+      return r;
+    });
+    drawPipe(-1);drawCards();await showReport(rec);
+    $("trNote").textContent=`Translated to ${target} (${data.model}${data.fallback_used?" fallback":""}).`;
+  }catch(e){
+    $("trNote").textContent="Translation failed: "+(e&&e.message||e);
+  }finally{
+    $("trBtn").disabled=false;
+  }
+};
+
+// Web Speech API dictation (en-IN, te-IN, hi-IN) wired to BOTH idea box and re-check feedback box
+function setupSpeech(btnId, targetId, idleLabel, statusId){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return;
+  const btn=$(btnId);
+  btn.classList.remove("hide");
+  let active=null;
+  btn.onclick=()=>{
+    if(active){active.stop();return}
+    const rec=new SR();
+    rec.lang=SPEECH_LANG[$("lang").value]||"en-IN";
+    rec.interimResults=false;
+    rec.maxAlternatives=1;
+    active=rec;
+    btn.classList.add("listening");
+    btn.textContent="⏹ Listening…";
+    if(statusId)$(statusId).textContent=`Listening in ${$("lang").value} (${rec.lang})… speak now.`;
+    rec.onresult=ev=>{
+      const transcript=Array.from(ev.results).map(r=>r[0]?.transcript||"").join(" ").trim();
+      if(transcript){
+        const box=$(targetId);
+        box.value=(box.value.trim()?box.value.trim()+" ":"")+transcript;
+        box.dispatchEvent(new Event("input",{bubbles:true}));
+        if(statusId)$(statusId).textContent=`Heard: "${transcript}"`;
+      }
+    };
+    rec.onerror=ev=>{
+      if(statusId)$(statusId).textContent=`Speech error: ${ev.error||"unknown"}. Check mic permissions.`;
+    };
+    rec.onend=()=>{
+      active=null;
+      btn.classList.remove("listening");
+      btn.textContent=idleLabel;
+    };
+    try{rec.start()}catch(err){
+      active=null;btn.classList.remove("listening");btn.textContent=idleLabel;
+      if(statusId)$(statusId).textContent="Could not start microphone: "+(err&&err.message||err);
+    }
+  };
+}
+setupSpeech("mic","idea","🎤 Speak idea","status");
+setupSpeech("fbMic","fb","🎤 Speak feedback","reStatus");
+
+drawPipe(-1);
+loadHistory();
+}
+</script>
+</body>
+</html>
