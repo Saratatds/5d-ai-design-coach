@@ -7,13 +7,14 @@ Build, test, and deployment log for Playbook 2 (`PLAYBOOK-2-BUILD-5D-COACH.md`).
 | Setting | Value |
 |---|---|
 | Public URL | https://fived-coach-259655562014.asia-south1.run.app |
-| Cloud Run Service | `fived-coach` (revision `fived-coach-00003-wpv`, `asia-south1`, scale-to-zero, `1Gi`, `600s` timeout) |
+| Public GitHub Repo | https://github.com/Saratatds/5d-ai-design-coach |
+| Cloud Run Service | `fived-coach` (`asia-south1`, scale-to-zero, `1Gi`, `600s` timeout) |
 | Account | `devstar1320@gcplab.me` |
 | Project ID | `gemini-sprints26hyd-1320` (*Gemini 4 Sprint Hyderabad-1320*, Number: `259655562014`) |
 | Billing Account | `019339-F397EE-C0779D` (workshop-provided, `billingEnabled: true`) |
 | Runtime Service Account | `259655562014-compute@developer.gserviceaccount.com` (with secret-level `roles/secretmanager.secretAccessor` on `GEMINI_API_KEY`) |
 | Secret | `GEMINI_API_KEY:latest` (version `1`, never printed/logged/committed) |
-| Models (`app/models.json` + config) | `flash` = `gemini-3.5-flash-lite`, `pro` = `gemini-3.5-flash`, `fallback` = `gemini-3.1-flash-lite`, `translate` = `gemini-4-helium` |
+| Models (`app/models.json` + config) | `flash` = `gemini-4-helium`, `pro` = `gemini-4-helium`, `translate` = `gemini-4-helium` (fallbacks: `gemini-3.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`) |
 | Firestore | `(default)`, `FIRESTORE_NATIVE`, `asia-south1`, collection `runs` |
 | Average Run Time | **50.3 s** across EN (`48 s`), Re-check (`50 s`), and TE (`53 s`) |
 
@@ -55,6 +56,7 @@ Build, test, and deployment log for Playbook 2 (`PLAYBOOK-2-BUILD-5D-COACH.md`).
 ## Live App, Backend, Logs & Database Monitoring Links (M7)
 
 - **Live Web App:** https://fived-coach-259655562014.asia-south1.run.app
+- **Public GitHub Repo:** https://github.com/Saratatds/5d-ai-design-coach
 - **Health Check API:** https://fived-coach-259655562014.asia-south1.run.app/api/health
 - **Runs API:** https://fived-coach-259655562014.asia-south1.run.app/api/runs?limit=10
 - **Cloud Run Metrics:** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/metrics?project=gemini-sprints26hyd-1320

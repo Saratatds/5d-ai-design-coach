@@ -179,14 +179,32 @@ Finish `BUILD_REPORT.md` with:
 
 Show me the summary, and tell me which parts of the submission form it answers.
 
-## M7: Live App, Backend, Logs & Database Monitoring Links (Demo-Day Checklist)
+## Enhancements Added (Gemini 4 Sprints Edition)
+
+1. **`gemini-4-helium` Across All 5 Stages, Rubric & Translation (`app/models.json`, `app/gemini.py`):**
+   - Primary model `gemini-4-helium` powers all 5 stages (`Define`, `Design`, `Develop`, `Deploy`, `Debug`), the 5-criteria rubric reviewer, and one-click translation.
+   - Automatic fallback chain (`gemini-3.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`) with 60 s non-blocking timeout and backoff retries (`2 s`, `4 s`) on `429`/`5xx`.
+2. **Instant Report Translation (`POST /api/translate`):**
+   - Translates any saved run's learner-facing text across **English**, **Telugu**, and **Hindi** using `gemini-4-helium`, while strictly preserving JSON keys, `mermaid` diagram code, `F01–F15` pattern IDs, and English `severity` values (`high`/`medium`/`low`).
+3. **Full-Width Left-to-Right Mermaid Architecture Showcase (`app/prompts.py`, `app/static/index.html`):**
+   - Multi-line `flowchart LR` prompt with labeled edges and 5–7 concrete components.
+   - Auto-sanitizes syntax glitches (`cleanM`) and auto-rebuilds left-to-right diagrams (`buildM`) when needed, styled with custom dark/light `themeVariables`, rounded SVG nodes, a **numbered Component Roles Grid**, **Copy Mermaid**, and **Download SVG**.
+4. **Standalone Report & PDF Export (with Embedded Mermaid Diagram):**
+   - **`⬇ Download report`:** Exports a self-contained offline `.html` blueprint (`5d-report-*.html`) with the light-themed **Mermaid architecture SVG embedded inline**, Overall Score `/ 125`, Component Roles, Build Checklist, Ranked Failure Risks (`F01–F15`), Diagnosed Issues, all 5 stage outputs + rubric bars, and any attached error log.
+   - **`🖨 Save PDF`:** Opens a print-optimized white-paper view and triggers the browser's **Save as PDF** dialog.
+5. **Dual Voice Input & Error Log Workflow:**
+   - Prominent **`🎤 Speak idea`** and **`🎤 Speak feedback`** buttons via browser Web Speech API (`en-IN`, `te-IN`, `hi-IN`).
+   - **Upload log file** (`.txt/.log/.json/.csv`, last 80 lines, max 6,000 chars) + **Download error log** (`GET /api/runs/{id}/error-log`) + **Download JSON** (`GET /api/runs/{id}/download`).
+
+## M7: Live App, GitHub, Backend, Logs & Database Monitoring Links (Demo-Day Checklist)
 
 Verify and bookmark these exact links for `gemini-sprints26hyd-1320` (`asia-south1`, service `fived-coach`):
 
-### Live App & API Checks
+### Live App, API & GitHub Repository
 - **Live Web App:** https://fived-coach-259655562014.asia-south1.run.app
 - **Health Check API (status + model names, no secrets):** https://fived-coach-259655562014.asia-south1.run.app/api/health
 - **Runs API (live JSON list from Firestore):** https://fived-coach-259655562014.asia-south1.run.app/api/runs?limit=10
+- **Public GitHub Repository:** https://github.com/Saratatds/5d-ai-design-coach
 
 ### Backend Runs & Monitoring
 - **Cloud Run Metrics (requests, latency, CPU, memory, errors):** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/metrics?project=gemini-sprints26hyd-1320
