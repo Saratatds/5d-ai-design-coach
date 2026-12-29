@@ -201,25 +201,25 @@ Show me the summary, and tell me which parts of the submission form it answers.
 Verify and bookmark these exact links for `gemini-sprints26hyd-1320` (`asia-south1`, service `fived-coach`):
 
 ### Live App, API & GitHub Repository
-- **Live Web App:** https://fived-coach-259655562014.asia-south1.run.app
-- **Health Check API (status + model names, no secrets):** https://fived-coach-259655562014.asia-south1.run.app/api/health
-- **Runs API (live JSON list from Firestore):** https://fived-coach-259655562014.asia-south1.run.app/api/runs?limit=10
+- **Live Web App:** https://fived-coach-74910002564.asia-south1.run.app
+- **Health Check API (status + model names, no secrets):** https://fived-coach-74910002564.asia-south1.run.app/api/health
+- **Runs API (live JSON list from Firestore):** https://fived-coach-74910002564.asia-south1.run.app/api/runs?limit=10
 - **Public GitHub Repository:** https://github.com/Saratatds/5d-ai-design-coach
 
 ### Backend Runs & Monitoring
-- **Cloud Run Metrics (requests, latency, CPU, memory, errors):** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/metrics?project=gemini-sprints26hyd-1320
-- **Cloud Run Service Logs (real-time backend logs):** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/logs?project=gemini-sprints26hyd-1320
-- **Logs Explorer (query & export/download logs):** https://console.cloud.google.com/logs/query?project=gemini-sprints26hyd-1320
+- **Cloud Run Metrics (requests, latency, CPU, memory, errors):** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/metrics?project=fived-coach-7k3m
+- **Cloud Run Service Logs (real-time backend logs):** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/logs?project=fived-coach-7k3m
+- **Logs Explorer (query & export/download logs):** https://console.cloud.google.com/logs/query?project=fived-coach-7k3m
   ```text
   resource.type="cloud_run_revision"
   resource.labels.service_name="fived-coach"
   ```
 
 ### Database, Secrets, Builds & Billing
-- **Firestore Database (`runs` collection):** https://console.cloud.google.com/firestore/databases/-default-/data/panel/runs?project=gemini-sprints26hyd-1320
-- **Secret Manager (`GEMINI_API_KEY`):** https://console.cloud.google.com/security/secret-manager/secret/GEMINI_API_KEY/versions?project=gemini-sprints26hyd-1320
-- **Cloud Build History:** https://console.cloud.google.com/cloud-build/builds?project=gemini-sprints26hyd-1320
-- **Billing Info (workshop-provided account `019339-F397EE-C0779D`):** https://console.cloud.google.com/billing/linkedaccount?project=gemini-sprints26hyd-1320
+- **Firestore Database (`runs` collection):** https://console.cloud.google.com/firestore/databases/-default-/data/panel/runs?project=fived-coach-7k3m
+- **Secret Manager (`GEMINI_API_KEY`):** https://console.cloud.google.com/security/secret-manager/secret/GEMINI_API_KEY/versions?project=fived-coach-7k3m
+- **Cloud Build History:** https://console.cloud.google.com/cloud-build/builds?project=fived-coach-7k3m
+- **Billing Info (`GDP Event Credit: Gemini Sprint Hyderabad`, `01392F-E53FBA-59F16B`):** https://console.cloud.google.com/billing/linkedaccount?project=fived-coach-7k3m
 
 ### Quick Pre-Demo Checks (before presenting to judges)
 - Confirm `/api/health` returns `{"ok": true}`

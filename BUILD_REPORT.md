@@ -6,13 +6,13 @@ Build, test, and deployment log for Playbook 2 (`PLAYBOOK-2-BUILD-5D-COACH.md`).
 
 | Setting | Value |
 |---|---|
-| Public URL | https://fived-coach-259655562014.asia-south1.run.app |
+| Public URL | https://fived-coach-74910002564.asia-south1.run.app |
 | Public GitHub Repo | https://github.com/Saratatds/5d-ai-design-coach |
-| Cloud Run Service | `fived-coach` (`asia-south1`, scale-to-zero, `1Gi`, `600s` timeout) |
-| Account | `devstar1320@gcplab.me` |
-| Project ID | `gemini-sprints26hyd-1320` (*Gemini 4 Sprint Hyderabad-1320*, Number: `259655562014`) |
-| Billing Account | `019339-F397EE-C0779D` (workshop-provided, `billingEnabled: true`) |
-| Runtime Service Account | `259655562014-compute@developer.gserviceaccount.com` (with secret-level `roles/secretmanager.secretAccessor` on `GEMINI_API_KEY`) |
+| Cloud Run Service | `fived-coach` (revision `fived-coach-00001-7bb`, `asia-south1`, scale-to-zero, `1Gi`, `600s` timeout) |
+| Account | `saratatds@gmail.com` |
+| Project ID | `fived-coach-7k3m` (*5D AI Design Coach*, Number: `74910002564`) |
+| Billing Account | `GDP Event Credit: Gemini Sprint Hyderabad` (`01392F-E53FBA-59F16B`, `billingEnabled: true`) |
+| Runtime Service Account | `coach-runner@fived-coach-7k3m.iam.gserviceaccount.com` |
 | Secret | `GEMINI_API_KEY:latest` (version `1`, never printed/logged/committed) |
 | Models (`app/models.json` + config) | `flash` = `gemini-4-helium`, `pro` = `gemini-4-helium`, `translate` = `gemini-4-helium` (fallbacks: `gemini-3.5-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`) |
 | Firestore | `(default)`, `FIRESTORE_NATIVE`, `asia-south1`, collection `runs` |
@@ -55,14 +55,14 @@ Build, test, and deployment log for Playbook 2 (`PLAYBOOK-2-BUILD-5D-COACH.md`).
 
 ## Live App, Backend, Logs & Database Monitoring Links (M7)
 
-- **Live Web App:** https://fived-coach-259655562014.asia-south1.run.app
+- **Live Web App:** https://fived-coach-74910002564.asia-south1.run.app
 - **Public GitHub Repo:** https://github.com/Saratatds/5d-ai-design-coach
-- **Health Check API:** https://fived-coach-259655562014.asia-south1.run.app/api/health
-- **Runs API:** https://fived-coach-259655562014.asia-south1.run.app/api/runs?limit=10
-- **Cloud Run Metrics:** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/metrics?project=gemini-sprints26hyd-1320
-- **Cloud Run Service Logs:** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/logs?project=gemini-sprints26hyd-1320
-- **Logs Explorer:** https://console.cloud.google.com/logs/query?project=gemini-sprints26hyd-1320
-- **Firestore (`runs` collection):** https://console.cloud.google.com/firestore/databases/-default-/data/panel/runs?project=gemini-sprints26hyd-1320
-- **Secret Manager (`GEMINI_API_KEY`):** https://console.cloud.google.com/security/secret-manager/secret/GEMINI_API_KEY/versions?project=gemini-sprints26hyd-1320
-- **Cloud Build History:** https://console.cloud.google.com/cloud-build/builds?project=gemini-sprints26hyd-1320
-- **Billing Info:** https://console.cloud.google.com/billing/linkedaccount?project=gemini-sprints26hyd-1320
+- **Health Check API:** https://fived-coach-74910002564.asia-south1.run.app/api/health
+- **Runs API:** https://fived-coach-74910002564.asia-south1.run.app/api/runs?limit=10
+- **Cloud Run Metrics:** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/metrics?project=fived-coach-7k3m
+- **Cloud Run Service Logs:** https://console.cloud.google.com/run/detail/asia-south1/fived-coach/logs?project=fived-coach-7k3m
+- **Logs Explorer:** https://console.cloud.google.com/logs/query?project=fived-coach-7k3m
+- **Firestore (`runs` collection):** https://console.cloud.google.com/firestore/databases/-default-/data/panel/runs?project=fived-coach-7k3m
+- **Secret Manager (`GEMINI_API_KEY`):** https://console.cloud.google.com/security/secret-manager/secret/GEMINI_API_KEY/versions?project=fived-coach-7k3m
+- **Cloud Build History:** https://console.cloud.google.com/cloud-build/builds?project=fived-coach-7k3m
+- **Billing Info (`GDP Event Credit`):** https://console.cloud.google.com/billing/linkedaccount?project=fived-coach-7k3m

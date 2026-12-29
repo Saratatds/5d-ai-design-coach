@@ -2,6 +2,9 @@
 
 An interactive AI project-design coach built for **Gemini 4 Sprints** using **Gemini 4 Helium**, **FastAPI**, **Cloud Firestore**, **Secret Manager**, and **Google Cloud Run**.
 
+- **Live App (Cloud Run):** https://fived-coach-74910002564.asia-south1.run.app
+- **Health Check:** https://fived-coach-74910002564.asia-south1.run.app/api/health
+
 ## What It Does
 
 Students or first-time builders enter (or **speak** in `en-IN`, `te-IN`, or `hi-IN`) a one-line AI project idea and choose **English**, **Telugu**, or **Hindi**.

@@ -9,7 +9,7 @@ from pathlib import Path
 APP_DIR = Path(__file__).resolve().parent
 MODELS_JSON = APP_DIR / "models.json"
 
-PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "gemini-sprints26hyd-1320")
+PROJECT_ID = os.environ.get("GOOGLE_CLOUD_PROJECT", "fived-coach-7k3m")
 REGION = os.environ.get("GOOGLE_CLOUD_REGION", "asia-south1")
 SECRET_NAME = os.environ.get("GEMINI_SECRET_NAME", "GEMINI_API_KEY")
 FIRESTORE_COLLECTION = os.environ.get("FIRESTORE_COLLECTION", "runs")
